@@ -1,0 +1,19 @@
+LAB 01 — Kết quả đo bằng Chrome trên localhost, độ trễ mô phỏng 800 ms.
+Mỗi dòng tương ứng với một lần nhấn Gửi đăng ký.
+
+Chế độ | Đầu vào | Thời gian (ms) | POST | Kết quả
+Server-only | Sai | 815.5 | 1 | Server từ chối
+Server-only | Sai | 817.0 | 1 | Server từ chối
+Server-only | Sai | 818.8 | 1 | Server từ chối
+Server-only | Sai | 807.2 | 1 | Server từ chối
+Server-only | Sai | 818.9 | 1 | Server từ chối
+Client-first | Sai | 0.4 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.0 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.1 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.0 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.0 | 0 | Từ chối cục bộ
+Client-first | Đúng | 805.3 | 1 | Thành công
+Client-first | Đúng | 810.1 | 1 | Thành công
+Client-first | Đúng | 809.7 | 1 | Thành công
+Client-first | Đúng | 809.6 | 1 | Thành công
+Client-first | Đúng | 812.3 | 1 | Thành công

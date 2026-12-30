@@ -1,0 +1,33 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a2b42; background: #f3f6fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { max-width: 950px; margin: 38px auto; padding: 0 20px 60px; }
+.eyebrow { color: #2963ad; font-size: .8rem; font-weight: 800; letter-spacing: .13em; }
+h1 { margin: 5px 0 10px; line-height: 1.22; }
+.intro { line-height: 1.6; max-width: 840px; }
+.note { border-left: 4px solid #e1a329; padding: 14px 18px; background: #fff8e7; line-height: 1.55; margin: 20px 0; }
+.panel { background: white; border: 1px solid #e0e7f1; border-radius: 14px; padding: 22px; margin: 18px 0; box-shadow: 0 8px 28px #1225440a; }
+h2 { margin-top: 0; font-size: 1.2rem; }
+h3 { font-size: 1rem; margin-top: 24px; }
+.mode { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.mode label { cursor: pointer; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.fields label { font-weight: 600; display: grid; gap: 7px; }
+.fields input { padding: 11px; border: 1px solid #b9c6d9; border-radius: 7px; font: inherit; font-weight: 400; min-width: 0; }
+.fields input:focus { outline: 2px solid #4f91e8; border-color: transparent; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid #2058ac; background: #2058ac; color: white; padding: 11px 16px; }
+button.secondary { background: white; color: #2058ac; }
+button:disabled { opacity: .55; cursor: wait; }
+.errors { color: #b6293b; }
+.errors:empty { display: none; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stats div { border-radius: 9px; background: #f3f6fc; padding: 14px; display: grid; gap: 6px; }
+.stats span { color: #52617b; font-size: .85rem; }
+.stats strong { font-size: 1.1rem; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 580px; }
+th, td { padding: 10px; border-bottom: 1px solid #e8edf5; text-align: left; }
+th { background: #eff4fa; }
+.hint { color: #52617b; line-height: 1.5; font-size: .9rem; }
+@media (max-width: 630px) { .fields { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; } }

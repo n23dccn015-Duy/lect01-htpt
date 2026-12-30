@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 01 - Hiding WAN Latency</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Lab: Che giấu độ trễ bằng kiểm tra dữ liệu cục bộ</h1>
+      <p class="intro">
+        So sánh hai chế độ. <strong>Server-only</strong>: dữ liệu sai vẫn đi tới
+        server và chờ phản hồi. <strong>Client-first</strong>: trình duyệt phát
+        hiện dữ liệu sai ngay, không cần gửi yêu cầu.
+      </p>
+      <div class="note">
+        <strong>Lưu ý:</strong> Server giả lập thêm {{LATENCY_MS}} ms độ trễ phản hồi (có
+        thể chỉnh qua biến môi trường). Đây không phải kết quả đo WAN thực.
+      </div>
+
+      <section class="panel">
+        <h2>Chọn chế độ kiểm tra</h2>
+        <div class="mode">
+          <label
+            ><input type="radio" name="mode" value="server" checked /> Chỉ kiểm
+            tra tại server (Task 1)</label
+          >
+          <label
+            ><input type="radio" name="mode" value="client" /> Kiểm tra client
+            trước (Task 2)</label
+          >
+        </div>
+        <form id="registration" novalidate>
+          <div class="fields">
+            <label
+              >Họ và tên<input
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="Nguyễn Văn A"
+            /></label>
+            <label
+              >Email<input
+                id="email"
+                name="email"
+                placeholder="a@example.com"
+                autocomplete="email"
+            /></label>
+            <label
+              >Tuổi<input
+                id="age"
+                name="age"
+                placeholder="20"
+                inputmode="numeric"
+            /></label>
+            <label
+              >Mật khẩu<input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Tối thiểu 8 ký tự"
+                autocomplete="new-password"
+            /></label>
+          </div>
+          <div
+            id="errors"
+            class="errors"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <div class="buttons">
+            <button type="submit" id="submit">Gửi đăng ký</button>
+            <button type="button" class="secondary" id="fillInvalid">
+              Điền dữ liệu SAI
+            </button>
+            <button type="button" class="secondary" id="fillValid">
+              Điền dữ liệu ĐÚNG
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <h2>Kết quả lần gửi gần nhất</h2>
+        <p id="status">Chưa có lần gửi nào.</p>
+        <div class="stats">
+          <div>
+            <span>Thời gian đo trong trình duyệt</span
+            ><strong id="duration">—</strong>
+          </div>
+          <div>
+            <span>Đã gửi HTTP request?</span><strong id="sent">—</strong>
+          </div>
+          <div><span>Kết quả kiểm tra</span><strong id="result">—</strong></div>
+        </div>
+        <h3>Lịch sử thử nghiệm (Task 3)</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chế độ</th>
+                <th>Đầu vào</th>
+                <th>Thời gian</th>
+                <th>HTTP?</th>
+                <th>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+        <p class="hint">
+          Thử hai chế độ với cùng dữ liệu sai. Dùng F12 → Network để xác nhận
+          có/không có POST /api/register.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

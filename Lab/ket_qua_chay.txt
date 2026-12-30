@@ -1,0 +1,23 @@
+LAB 01 — Chrome trên localhost, độ trễ phản hồi mô phỏng 800 ms.
+Mỗi dòng tương ứng với một lần gửi. POST là số lần gọi /api/register.
+
+Chế độ | Đầu vào | Thời gian (ms) | POST | Kết quả
+Server-only | Sai | 808.2 | 1 | Server từ chối
+Server-only | Sai | 810.7 | 1 | Server từ chối
+Server-only | Sai | 809.6 | 1 | Server từ chối
+Server-only | Sai | 806.3 | 1 | Server từ chối
+Server-only | Sai | 811.3 | 1 | Server từ chối
+Client-first | Sai | 0.3 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.1 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.1 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.0 | 0 | Từ chối cục bộ
+Client-first | Sai | 0.0 | 0 | Từ chối cục bộ
+Client-first | Đúng | 806.6 | 1 | Thành công
+Client-first | Đúng | 803.8 | 1 | Thành công
+Client-first | Đúng | 815.4 | 1 | Thành công
+Client-first | Đúng | 811.5 | 1 | Thành công
+Client-first | Đúng | 804.3 | 1 | Thành công
+
+Server-only | Sai | Trung bình 809.22 ms | 5 POST / 5 lần gửi
+Client-first | Sai | Trung bình 0.10 ms | 0 POST / 5 lần gửi
+Client-first | Đúng | Trung bình 808.32 ms | 5 POST / 5 lần gửi
