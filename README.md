@@ -10,25 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Xây dựng biểu mẫu đăng ký, đo thời gian chờ khi gửi dữ liệu sai tới server rồi chuyển bước kiểm tra định dạng sang JavaScript trong trình duyệt. So sánh hai chế độ với cùng đầu vào, giải thích chênh lệch độ trễ và liên hệ với các giả định của Peter Deutsch. Máy chủ phải tự kiểm tra lại dữ liệu nhận được.
 
-[Mã nguồn](Lab/code/) · [Số liệu đo](Lab/ket_qua_chay.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 1, dòng 5 trong bảng giao bài</summary>
-
-**Client-Server Form-Validation Split Layout**<br>
-Architecture / Web (JS + HTTP)
-
-Design a client-server split architecture offloading input validation to the client to hide WAN latency.
-
-Architecture diagram, latency-hiding rationale, client/server interface split.
-
-- Architecture & Latency-Hiding Rationale (40%): Clear justification of client-side validation to minimize synchronous RTTs.
-- Client-Server Split & Interface Design (35%): Well-defined boundary between client validation and server authoritative checks.
-- Edge-Case & Security Considerations (25%): Addresses server-side re-validation to prevent client tampering.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 01, trang 21 của tệp PDF.
+[Mã nguồn](Lab/code/) · [Số liệu đo](Lab/ket_qua_chay.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf)
 
 ## Cài đặt và chạy
 
