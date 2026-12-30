@@ -1,7 +1,7 @@
 # Chương 01 · Tổng quan hệ thống phân tán
 
 **Khoa Công nghệ Thông tin 2**<br>
-Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh<br>
+Học viện Công nghệ Bưu chính Viễn thông - Thành phố Hồ Chí Minh<br>
 **Học phần** INT1405 Hệ thống Phân tán<br>
 **Sinh viên** Nguyễn Ngọc Duy · **Mã SV** N23DCCN015<br>
 **Email trường** n23dccn015@student.ptithcm.edu.vn
@@ -16,15 +16,27 @@ Xây dựng biểu mẫu đăng ký, đo thời gian chờ khi gửi dữ liệu
 
 1. Cài Node.js 18 trở lên và kiểm tra bằng `node --version`. Chương trình dùng các mô-đun có sẵn của Node.js.
 2. Chạy `.\Lab\run.bat` trong PowerShell tại thư mục `lect01-htpt`. Mở <http://127.0.0.1:3000> nếu trình duyệt chưa tự mở.
-3. Chọn **Chỉ kiểm tra tại server**, bấm **Điền dữ liệu SAI** rồi bấm **Gửi đăng ký** 5 lần, đợi từng lượt hoàn tất. Chuyển sang **Kiểm tra client trước** và lặp lại với cùng dữ liệu. Cuối cùng, bấm **Điền dữ liệu ĐÚNG** và gửi 5 lần.
-4. Xem lịch sử và kiểm tra `POST /api/register` trong thẻ Network của công cụ dành cho nhà phát triển (F12). Nhấn Ctrl+C ở cửa sổ máy chủ để dừng.
 
-Để thử độ trễ khác, dừng máy chủ rồi chạy các lệnh sau tại `lect01-htpt`. Máy chủ giới hạn độ trễ trong khoảng 0–5000 ms.
+### Giải thích lệnh chạy
+
+`run.bat` kiểm tra Node.js, đặt `PORT=3000` và `SIMULATED_LATENCY_MS=800`, rồi chạy `node code\server.js --open`. Tham số `--open` yêu cầu mở trình duyệt khi chạy trong cửa sổ lệnh tương tác. Bạn cần gửi biểu mẫu để bắt đầu đo.
+
+### Thay đổi độ trễ
+
+Dừng máy chủ bằng Ctrl+C rồi chạy hai lệnh dưới đây trong PowerShell tại thư mục chương. Dòng đầu đặt độ trễ mô phỏng là 40 ms. Dòng sau khởi động máy chủ với giá trị này. Mở lại <http://127.0.0.1:3000> và lặp lại phép đo. Máy chủ giới hạn độ trễ trong khoảng 0–5000 ms.
 
 ```powershell
 $env:SIMULATED_LATENCY_MS = '40'
 node .\Lab\code\server.js
 ```
+
+## Tình huống demo
+
+1. **Server-only, dữ liệu sai.** Chọn **Chỉ kiểm tra tại server** và bấm **Điền dữ liệu SAI**. Mỗi lần bấm **Gửi đăng ký**, hãy chờ phản hồi rồi kiểm tra HTTP 400 trong thẻ Network (F12).
+2. **Client-first, cùng dữ liệu sai.** Chọn **Kiểm tra client trước**, giữ nguyên dữ liệu và gửi lại. Trình duyệt báo lỗi ngay. Cột **HTTP?** ghi “Không” và Network không có thêm `POST /api/register`.
+3. **Client-first, dữ liệu đúng.** Bấm **Điền dữ liệu ĐÚNG** rồi gửi. Trình duyệt gửi POST, máy chủ kiểm tra lại và trả HTTP 201.
+
+Lặp lại mỗi trường hợp 5 lần. Dùng các số liệu trong bảng lịch sử để tính thời gian trung bình và đếm số POST. Nhấn Ctrl+C trong cửa sổ máy chủ để dừng.
 
 ## Kết quả chạy
 
@@ -34,7 +46,7 @@ node .\Lab\code\server.js
 | Client-first | Sai | 0 | 0,10 ms | Chặn tại trình duyệt |
 | Client-first | Đúng | 5 | 808,32 ms | HTTP 201 |
 
-Chrome đo thời gian từ lúc gửi đến khi hiển thị kết quả cục bộ hoặc đọc xong phản hồi JSON. Máy chủ trên localhost thêm 800 ms để mô phỏng độ trễ. Với dữ liệu sai, kiểm tra tại client giảm trung bình 809,12 ms mỗi lượt. Kết quả minh họa hai giả định sai về mạng trong hệ phân tán, gồm độ trễ bằng 0 và chi phí truyền dữ liệu bằng 0.
+Chrome đo thời gian từ lúc gửi đến khi có kết quả cục bộ hoặc đọc xong phản hồi JSON. Máy chủ trên localhost thêm 800 ms để mô phỏng độ trễ. Với dữ liệu sai, kiểm tra tại client giảm trung bình 809,12 ms mỗi lượt. Kết quả minh họa hai giả định sai về mạng trong hệ phân tán, gồm độ trễ bằng 0 và chi phí truyền dữ liệu bằng 0.
 
 ```text
 Server-only   → Biểu mẫu → POST /api/register → Server kiểm tra → HTTP 400 hoặc 201
